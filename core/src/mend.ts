@@ -20,7 +20,7 @@ export interface Mended {
   down: number[]
 }
 
-export const LIMITS = { sure: 50, likely: 30 }
+export const LIMITS = { sure: 75, likely: 30 }
 
 /** Print that touches an edge, as a share of its rows. */
 function inkAt(s: Strip, side: 'left' | 'right'): number {

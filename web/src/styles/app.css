@@ -143,6 +143,17 @@ h1 {
   gap: 40px;
 }
 
+.waiting {
+  display: flex;
+  max-width: calc(100% - 400px);
+}
+
+.waiting img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .tools {
   display: flex;
   flex-wrap: wrap;
@@ -419,6 +430,10 @@ footer {
 @media (max-width: 1000px) {
   .desk {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .waiting {
+    max-width: none;
   }
 
   .join {

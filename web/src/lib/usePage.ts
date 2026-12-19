@@ -26,6 +26,14 @@ export function usePage() {
   const [view, setView] = useState<View | null>(null)
   const [trouble, setTrouble] = useState<Trouble | null>(null)
   const [isBusy, setBusy] = useState(false)
+  /** Addresses of the scans being worked on, to look at meanwhile. */
+  const [waiting, setWaiting] = useState<string[]>([])
+  const wait = useCallback((scans: Blob[]) => {
+    setWaiting((old) => {
+      old.forEach((u) => URL.revokeObjectURL(u))
+      return scans.map((s) => URL.createObjectURL(s))
+    })
+  }, [])
 
   const start = useCallback(() => {
     worker.current?.terminate()
@@ -34,14 +42,17 @@ export function usePage() {
       if (data.is === 'pieces') {
         const { blank, width, height } = data
         const pieces = data.pieces.map((p) => ({ ...p, picture: paint(p) }))
+        wait([])
         setView(null)
         setLaid((old) => ({ pieces, blank, width, height, id: (old?.id ?? 0) + 1 }))
         return
       }
       setBusy(false)
       if (data.is === 'view') setView(data.view)
-      else if (data.is === 'trouble') setTrouble(data.why)
-      else {
+      else if (data.is === 'trouble') {
+        wait([])
+        setTrouble(data.why)
+      } else {
         const a = document.createElement('a')
         a.href = URL.createObjectURL(data.picture)
         a.download = 'page.png'
@@ -51,10 +62,11 @@ export function usePage() {
     }
     w.onerror = () => {
       setBusy(false)
+      wait([])
       setTrouble('broken')
     }
     worker.current = w
-  }, [])
+  }, [wait])
   useEffect(() => {
     start()
     return () => worker.current?.terminate()
@@ -69,9 +81,10 @@ export function usePage() {
     (scans: Blob[]) => {
       // A new scan does not wait for the last one.
       start()
+      wait(scans)
       ask({ do: 'open', scans })
     },
-    [ask, start],
+    [ask, start, wait],
   )
   const openExample = useCallback(async () => {
     setBusy(true)
@@ -85,5 +98,5 @@ export function usePage() {
       setTrouble('example')
     }
   }, [open])
-  return { laid, view, trouble, isBusy, ask, open, openExample }
+  return { laid, view, waiting, trouble, isBusy, ask, open, openExample }
 }

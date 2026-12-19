@@ -38,7 +38,7 @@ const head = /^P6\s+(\d+)\s+(\d+)\s+255\s/.exec(b.subarray(0, 60).toString('lati
 const [width, height] = [Number(head[1]), Number(head[2])]
 const data = new Uint8ClampedArray(4 * width * height).fill(255)
 for (let i = 0, j = head[0].length; i < data.length; i += 4, j += 3) data.set(b.subarray(j, j + 3), i)
-const { scan } = shred({ width, height, data }, { strips: 30, lost: 1, seed: 5, grain: 0.01, ground: [44, 110, 140] })
+const { scan } = shred({ width, height, data }, { strips: 30, lost: 1, seed: 11, grain: 0.01, ground: [44, 110, 140] })
 writeFileSync(join(dir, 'a.raw'), scan.data)
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${scan.width}x${scan.height}`, '-i', join(dir, 'a.raw'), '-q:v', '5', '-pix_fmt', 'yuvj420p', join(import.meta.dirname, '../public/example.jpg')])
 if (process.argv[2]) writeFileSync(process.argv[2], b)

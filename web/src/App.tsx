@@ -7,7 +7,7 @@ import { count, isOpen, JOIN, TROUBLE } from './lib/words.ts'
 const KEY = ['sure', 'likely', 'guess', 'said'] as const
 
 export function App() {
-  const { laid, view, trouble, isBusy, ask, open, openExample } = usePage()
+  const { laid, view, waiting, trouble, isBusy, ask, open, openExample } = usePage()
   const [asScanned, setAsScanned] = useState(true)
   const [chosen, setChosen] = useState(0)
   const [isOver, setOver] = useState(false)
@@ -36,7 +36,7 @@ export function App() {
     if (files?.length) open([...files])
   }
   const doubts = view?.joins.filter((j) => isOpen(j.trust)).length ?? 0
-  const title = !view ? (isBusy ? 'Putting the strips in order' : 'Put a shredded page back together') : doubts ? `${count(view.row.length, 'strip')} back together, ${count(doubts, 'join')} to check` : `${count(view.row.length, 'strip')} back together`
+  const title = !view || waiting.length ? (isBusy ? 'Putting the strips in order' : 'Put a shredded page back together') : doubts ? `${count(view.row.length, 'strip')} back together, ${count(doubts, 'join')} to check` : `${count(view.row.length, 'strip')} back together`
   const join = view?.joins[chosen]
 
   return (
@@ -84,7 +84,14 @@ export function App() {
             </p>
           )}
         </div>
-        {laid && (
+        {waiting.length > 0 && (
+          <div className="waiting">
+            {waiting.map((u) => (
+              <img key={u} src={u} alt="The scan that is being worked on" />
+            ))}
+          </div>
+        )}
+        {laid && !waiting.length && (
           <div className="desk">
             <div className="sheet">
               <div className="tools">

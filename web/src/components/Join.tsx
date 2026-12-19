@@ -17,6 +17,8 @@ function busiest(ink: CanvasRenderingContext2D, x: number, height: number): numb
   const { data } = ink.getImageData(Math.max(0, x - near), 0, 2 * near, height)
   const dark = new Float64Array(height)
   for (let i = 0; i < data.length; i += 4) if (data[i]! < 130) dark[Math.floor(i / 4 / (2 * near))]!++
+  // Ruled lines say little. Words are better to judge by.
+  for (let y = 0; y < height; y++) if (dark[y]! > 1.8 * near) dark[y] = 0
   const window = Math.floor(height / 8)
   let sum = 0
   let most = -1
