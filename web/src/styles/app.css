@@ -6,8 +6,10 @@
   --pale: #d5e8ee;
   --paper: #ffffff;
   --ink: #12262e;
-  --ink-2: #48606a;
   --rule: #b4c8cf;
+  /* Words on buttons that are off. */
+  --off: #a9c9d4;
+  --off-2: #5f7780;
   --tape: #e0a868;
   --tape-2: #f3d9b5;
   --check: #ffe14d;
@@ -70,7 +72,7 @@ button:hover:not(:disabled) {
 
 button:disabled {
   border-color: var(--card-3);
-  color: #a9c9d4;
+  color: var(--off);
   cursor: default;
 }
 
@@ -296,7 +298,7 @@ h1 {
 
 .join button:disabled {
   border-color: var(--rule);
-  color: #5f7780;
+  color: var(--off-2);
 }
 
 .which {

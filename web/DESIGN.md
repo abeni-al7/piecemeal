@@ -12,6 +12,9 @@ colors:
   tape-light: "#f3d9b5"
   check: "#ffe14d"
   trouble: "#ffd0c4"
+  rule: "#b4c8cf"
+  off-on-card: "#a9c9d4"
+  off-on-paper: "#5f7780"
 typography:
   display:
     fontFamily: "'Gantari Variable', 'Trebuchet MS', sans-serif"
