@@ -1,0 +1,18 @@
+{
+  "name": "piecemeal",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "core",
+    "web"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run dev -w web",
+    "measure": "node core/conformance/measure.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
